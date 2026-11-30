@@ -563,7 +563,7 @@ function vDeal(){
   var k=ST.dealSrc;if(!DSRC[k])k=ST.dealSrc="NEUENDORF2023";
   var d=DSRC[k];
   var oc=function(r){return F(r,"source_id")==="OCONNELL2014"?(/빅파마/.test(F(r,"segment"))?" 빅파마":" 중소기업"):""};
-  var up=bm(["NEU_AVG_PAYMENT","BTG_AVG_UPFRONT","PULLAN_UPFRONT","TRI_MEDIAN_UPFRONT","UPFRONT_AMOUNT_OTHER"]).filter(function(r){return F(r,"metric_id")!=="NEU_AVG_PAYMENT"||F(r,"segment")==="Upfront"});
+  var up=bms(["NEU_AVG_PAYMENT","BTG_AVG_UPFRONT","PULLAN_UPFRONT","TRI_MEDIAN_UPFRONT","UPFRONT_AMOUNT_OTHER"]).filter(function(r){return F(r,"metric_id")!=="NEU_AVG_PAYMENT"||F(r,"segment")==="Upfront"});
   var h=rangeBlock("문헌 간 선급금 범위","USD m. Trigeorgis는 중앙값, 나머지는 평균이며 표본 기간과 매수자 구분이 다릅니다.",up,{anySeg:1,key:function(r){return F(r,"source_id")+oc(r)},lab:function(r){return sname(r)+oc(r)}});
   h+=rangeBlock("문헌 간 선급금 비중 범위","총 딜 가치 중 선급금 몫입니다.",byFam(["선급금 비중"]).filter(function(r){return!/M&A/.test(F(r,"segment"))}));
   h+=rangeBlock("문헌 간 평균 딜 가치 범위","USD m.",byFam(["평균 딜 가치"]));
@@ -598,14 +598,14 @@ function srcDet(title,cap,rows){
   ord.sort(function(a,b){return a.localeCompare(b)});
   return sec(title,cap,ord.map(function(k){return'<details class="sd"><summary>'+esc(k)+' <span>'+by[k].length+"건</span></summary>"+'<div class="lst">'+by[k].map(rowLi).join("")+"</div></details>"}).join(""));
 }
-function bm(ids){var a=[];ids.forEach(function(k){a=a.concat(byMet(k))});return a}
+function bms(ids){var a=[];ids.forEach(function(k){a=a.concat(byMet(k))});return a}
 function vPosEtc(){
   var h=rangeBlock("문헌 간 단계 성공률 범위","",byFam(["단계 성공확률"]));
   h+=rangeBlock("문헌 간 LOA 범위","해당 단계에서 승인 또는 출시까지 갈 확률입니다.",byFam(["LOA(승인 확률)","누적 성공확률"]));
   h+='<p class="cap" style="margin-top:14px">아래는 문헌별 전체 값입니다. 문헌을 누르면 펼쳐지고, 값을 누르면 정의와 출처가 나옵니다.</p>';
-  h+=srcDet("단계 성공률","단계 진입 후 다음 단계로 넘어갈 확률입니다.",bm(["HAY_POS","WONG_POS","DIMASI2010_POS","TAKEBE_POS","SERTKAYA_TRANS","GLOBALDATA_ONC","FDA_MOVE","POS_OTHER","COOK_STAGE_SUCCESS","COOK_BACKUP","DOWDEN_LATE","MORGAN_LEAD_TRANSITION"]));
-  h+=srcDet("LOA와 누적 성공확률","해당 단계에서 승인까지 갈 확률입니다.",bm(["LOA_OTHER","PAUL_CUM","COOK_CUM","MORGAN_CUM"]));
-  h+=srcDet("치료영역별, 바이오마커별","",bm(["DOWDEN_AREA","WONG_BIOMARKER"]));
+  h+=srcDet("단계 성공률","단계 진입 후 다음 단계로 넘어갈 확률입니다.",bms(["HAY_POS","WONG_POS","DIMASI2010_POS","TAKEBE_POS","SERTKAYA_TRANS","GLOBALDATA_ONC","FDA_MOVE","POS_OTHER","COOK_STAGE_SUCCESS","COOK_BACKUP","DOWDEN_LATE","MORGAN_LEAD_TRANSITION"]));
+  h+=srcDet("LOA와 누적 성공확률","해당 단계에서 승인까지 갈 확률입니다.",bms(["LOA_OTHER","PAUL_CUM","COOK_CUM","MORGAN_CUM"]));
+  h+=srcDet("치료영역별, 바이오마커별","",bms(["DOWDEN_AREA","WONG_BIOMARKER"]));
   return h+'<p class="foot">'+esc(STAR)+"</p>";
 }
 function vFail(){
